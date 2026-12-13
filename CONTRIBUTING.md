@@ -33,14 +33,33 @@ To use a real model, create `.env.local` with the keys you need (see the README)
 | `app/` | Next.js App Router pages and API routes. `app/api/ai/note-assist/route.ts` is the AI endpoint. |
 | `components/` | The editor, note list, AI sidebar and shared UI. |
 | `lib/` | Auth, the MongoDB connection and the local JSON fallback (`dbFallback.ts`). |
+| `lib/ai/` | The AI provider interface (`types.ts`), providers in `providers/`, prompts, and the sandbox. |
 | `models/` | The Note and User models. |
+
+## Adding an AI provider
+
+Every provider implements one interface in `lib/ai/types.ts`:
+
+```ts
+interface AIProvider {
+  readonly id: string;
+  complete(request: { action: NoteAction; prompt: string }): Promise<string>;
+}
+```
+
+1. Add `lib/ai/providers/<name>.ts` that returns an `AIProvider`. Use the provider's official SDK.
+2. Throw `AIProviderError` with kind `"unavailable"` (network, rate limit, server error), `"misconfigured"` (bad key or model) or `"refused"` (the model declined). The route falls back to the sandbox for the first two and tells the user for the third.
+3. Register it in `resolveProvider()` in `lib/ai/index.ts`, and document its settings in the README.
+4. Add tests with the SDK mocked, like `lib/ai/ai.test.ts`, so they run without a key.
+
+`lib/ai/providers/anthropic.ts` is a complete example.
 
 ## Making a pull request
 
 1. Fork the repo and branch from `main` (for example `feat/anthropic-provider` or `fix/autosave-status`).
 2. Keep each pull request to one change. Small pull requests are reviewed faster.
 3. Match the existing style: TypeScript, Tailwind, and the components in `components/`.
-4. Run `npm run lint` and `npm run build` before you push.
+4. Run `npm test`, `npm run lint` and `npm run build` before you push.
 5. Fill in the pull request template: what changed, why, how you tested it, and screenshots for anything visual.
 
 ## Ground rules
