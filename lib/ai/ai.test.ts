@@ -82,12 +82,12 @@ describe('Anthropic provider', () => {
     delete process.env.ANTHROPIC_EFFORT;
   });
 
-  it('returns the text and asks for claude-opus-5-5 with refusal fallback on', async () => {
+  it('returns the text and asks for claude-sonnet-5-5 with refusal fallback on', async () => {
     create.mockResolvedValue(textReply('Hello '));
     const provider = createAnthropicProvider({ apiKey: 'k' });
     await expect(provider.complete({ action: 'summarize', prompt: 'p' })).resolves.toBe('Hello ');
     const [params, options] = create.mock.calls[0];
-    expect(params.model).toBe('claude-opus-5-5');
+    expect(params.model).toBe('claude-sonnet-5-5');
     expect(params.betas).toEqual(['server-side-fallback-2026-07-01']);
     expect(params.fallbacks).toBe('default');
     expect(params.messages).toEqual([{ role: 'user', content: 'p' }]);
@@ -109,11 +109,11 @@ describe('Anthropic provider', () => {
   });
 
   it('respects ANTHROPIC_MODEL and ANTHROPIC_EFFORT', async () => {
-    process.env.ANTHROPIC_MODEL = 'claude-sonnet-5-5';
+    process.env.ANTHROPIC_MODEL = 'claude-opus-5-5';
     process.env.ANTHROPIC_EFFORT = 'high';
     create.mockResolvedValue(textReply('x'));
     await createAnthropicProvider({ apiKey: 'k' }).complete({ action: 'autocomplete', prompt: 'p' });
-    expect(create.mock.calls[0][0].model).toBe('claude-sonnet-5-5');
+    expect(create.mock.calls[0][0].model).toBe('claude-opus-5-5');
     expect(create.mock.calls[0][0].output_config).toEqual({ effort: 'high' });
   });
 

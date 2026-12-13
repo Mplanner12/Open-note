@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { AIProviderError, type AIProvider, type CompletionRequest, type NoteAction } from '../types';
 
-const DEFAULT_MODEL = 'claude-opus-5-5';
+const DEFAULT_MODEL = 'claude-sonnet-5-5';
 
 /**
  * Effort per action. Autocomplete runs while someone types, so it asks for
@@ -28,7 +28,8 @@ function effortFor(action: NoteAction): Effort | undefined {
 /**
  * Anthropic Claude through the official SDK.
  * Credentials: ANTHROPIC_API_KEY (or an `ant auth login` profile).
- * Model: ANTHROPIC_MODEL, default claude-opus-5-5.
+ * Model: ANTHROPIC_MODEL, default claude-sonnet-5-5. Any Claude model id works,
+ * for example claude-opus-5-5 or claude-haiku-5-5.
  *
  * Server-side refusal fallback is on ("default"): if the model declines a
  * request on safety grounds, the API retries it on a fallback model within

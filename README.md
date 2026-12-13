@@ -40,7 +40,7 @@ Open Note is a modern, high-performance, distraction-free collaborative workspac
 *   **Runtime:** React 19, TypeScript
 *   **Styles:** Tailwind CSS (Modern HSL Color Tokens)
 *   **Icons:** Lucide React
-*   **LLM providers:** Anthropic Claude (official `@anthropic-ai/sdk`, default `claude-opus-5-5`) and Groq (Llama-3.3-70b-versatile), behind one provider interface in `lib/ai/`, with a local sandbox fallback. OpenAI is next on the [roadmap](#roadmap).
+*   **LLM providers:** Anthropic Claude (official `@anthropic-ai/sdk`, default `claude-sonnet-5-5`, any Claude model selectable) and Groq (Llama-3.3-70b-versatile), behind one provider interface in `lib/ai/`, with a local sandbox fallback. OpenAI is next on the [roadmap](#roadmap).
 *   **Data:** MongoDB through Mongoose, or a local JSON file when `MONGODB_URI` isn't set
 *   **Tests:** Vitest (`npm test`)
 
@@ -67,7 +67,7 @@ AI_PROVIDER=anthropic
 
 # Anthropic Claude
 ANTHROPIC_API_KEY=your-anthropic-api-key
-ANTHROPIC_MODEL=claude-opus-5-5   # optional, this is the default
+ANTHROPIC_MODEL=claude-sonnet-5-5   # optional, this is the default; any Claude model works (e.g. claude-opus-5-5, claude-haiku-5-5)
 ANTHROPIC_EFFORT=                 # optional: low, medium, high, xhigh or max
 
 # Groq
