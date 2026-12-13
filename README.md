@@ -40,8 +40,9 @@ Open Note is a modern, high-performance, distraction-free collaborative workspac
 *   **Runtime:** React 19, TypeScript
 *   **Styles:** Tailwind CSS (Modern HSL Color Tokens)
 *   **Icons:** Lucide React
-*   **LLM provider:** Groq (Llama-3.3-70b-versatile) today, with a local sandbox fallback. OpenAI and Anthropic Claude support is on the [roadmap](#roadmap) and open for contributors.
+*   **LLM providers:** Anthropic Claude (official `@anthropic-ai/sdk`, default `claude-sonnet-5-5`, any Claude model selectable) and Groq (Llama-3.3-70b-versatile), behind one provider interface in `lib/ai/`, with a local sandbox fallback. OpenAI is next on the [roadmap](#roadmap).
 *   **Data:** MongoDB through Mongoose, or a local JSON file when `MONGODB_URI` isn't set
+*   **Tests:** Vitest (`npm test`)
 
 ---
 
@@ -53,13 +54,28 @@ npm install
 ```
 
 ### 2. Configure Environment variables
-Create a `.env.local` file in the root directory:
+Everything is optional: without any keys the app stores notes in a local JSON file and the AI features answer from a built-in sandbox. Create a `.env.local` file in the root directory for what you want to turn on:
 ```env
-GROQ_API_KEY=your-groq-api-key
 NEXTAUTH_SECRET=your-nextauth-secret
-# MongoDB Connection String (Optional, fallback to Local JSON DB if not set)
+
+# Storage (optional; without it notes are saved to local_db.json)
 MONGODB_URI=mongodb://localhost:27017/open-note
+
+# AI provider (optional): "anthropic", "groq" or "sandbox".
+# Without AI_PROVIDER, the first configured key wins: Groq, then Anthropic.
+AI_PROVIDER=anthropic
+
+# Anthropic Claude
+ANTHROPIC_API_KEY=your-anthropic-api-key
+ANTHROPIC_MODEL=claude-sonnet-5-5   # optional, this is the default; any Claude model works (e.g. claude-opus-5-5, claude-haiku-5-5)
+ANTHROPIC_EFFORT=                 # optional: low, medium, high, xhigh or max
+
+# Groq
+GROQ_API_KEY=your-groq-api-key
+GROQ_MODEL=llama-3.3-70b-versatile   # optional, this is the default
 ```
+
+With Claude, autocomplete runs at low effort so it keeps up with typing, and the other actions use the model's default. If Claude declines a request, the API first retries it on a fallback model (server-side refusal fallback); if the whole chain declines, the editor tells you instead of inserting sample text. If a provider is unreachable or misconfigured, the sandbox answers and the server log says what to fix.
 
 ### 3. Run Development Server
 ```bash
@@ -73,6 +89,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to experie
 
 ```
 app/          Next.js App Router pages and API routes (app/api/ai/note-assist is the AI endpoint)
+lib/ai/       AI provider interface, providers (Claude, Groq), prompts and the sandbox
 components/   UI components
 lib/          Auth, MongoDB connection and the local JSON fallback (dbFallback.ts)
 models/       Note and User models
@@ -85,8 +102,8 @@ types/        Shared TypeScript types
 
 Open Note aims to be the open, model-agnostic notes workspace: bring whichever model you like and keep your notes in your own hands. Help is welcome on all of these:
 
-*   **AI provider layer:** move the AI calls behind one small interface, so any model can power the assistants.
-*   **OpenAI and Anthropic Claude providers:** choose the provider and model in `.env.local`, with Groq and the sandbox kept as options.
+*   ~~**AI provider layer**~~ and ~~**Anthropic Claude provider**~~: done. Pick the provider and model in `.env.local`.
+*   **OpenAI provider:** one new file in `lib/ai/providers/` (see the contributing guide).
 *   **Streaming answers:** show AI output as it's written instead of all at once.
 *   **MCP server:** let AI assistants such as Claude read and write your notes through the Model Context Protocol, with your permission.
 *   **Stronger password hashing:** move to a modern setting, and upgrade existing accounts at their next sign in.
