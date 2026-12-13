@@ -35,10 +35,6 @@ try {
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
-}
-
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
@@ -59,6 +55,17 @@ const activeCache = cached!;
 
 async function dbConnect() {
   if (global.useLocalDB) {
+    return null;
+  }
+
+  // No MongoDB configured: use the local JSON database (lib/dbFallback.ts),
+  // the same fallback used when MongoDB can't be reached. Checked here rather
+  // than when the module loads, so the app builds and runs without it.
+  if (!MONGODB_URI) {
+    if (global.useLocalDB === undefined) {
+      console.warn('MONGODB_URI is not set. Using the local JSON database (local_db.json).');
+    }
+    global.useLocalDB = true;
     return null;
   }
 
