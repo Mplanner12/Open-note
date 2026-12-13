@@ -2,6 +2,8 @@
 
 Open Note is a modern, high-performance, distraction-free collaborative workspace for drafting notes, brainstorming ideas, and building a synchronized team knowledge base. Featuring a sleek, data-dense design system, a fully integrated Markdown engine, and state-of-the-art AI helpers.
 
+**Open Note is open source and open to contributions.** Anyone can use it, study it, change it and share it. Bug reports, feature ideas, documentation fixes and pull requests are all welcome; see [Contributing](#contributing) to get started.
+
 ## Features
 
 ### 1. Unified Workspace & Note Browser
@@ -38,7 +40,8 @@ Open Note is a modern, high-performance, distraction-free collaborative workspac
 *   **Runtime:** React 19, TypeScript
 *   **Styles:** Tailwind CSS (Modern HSL Color Tokens)
 *   **Icons:** Lucide React
-*   **Llm Provider:** Groq (Llama-3.3-70b-versatile) / Local Sandbox fallback
+*   **LLM provider:** Groq (Llama-3.3-70b-versatile), with a local sandbox fallback
+*   **Data:** MongoDB through Mongoose, or a local JSON file when `MONGODB_URI` isn't set
 
 ---
 
@@ -63,3 +66,39 @@ MONGODB_URI=mongodb://localhost:27017/open-note
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) with your browser to experience Open Note.
+
+---
+
+## Project Structure
+
+```
+app/          Next.js App Router pages and API routes (app/api/ai/note-assist is the AI endpoint)
+components/   UI components
+lib/          Auth, MongoDB connection and the local JSON fallback (dbFallback.ts)
+models/       Note and User models
+types/        Shared TypeScript types
+```
+
+---
+
+## Contributing
+
+Open Note is built in the open, and contributions of every size help: a typo fix, a bug report, a new AI helper or a design improvement.
+
+### Ways to help
+*   **Report a bug:** open an [issue](https://github.com/Mplanner12/Open-note/issues) with the steps to reproduce it, what you expected and what happened.
+*   **Suggest a feature:** open an issue describing the problem it solves before you start building, so we can agree on the approach.
+*   **Improve the docs:** README fixes and clearer setup steps are always welcome.
+*   **Write code:** look for issues labelled `good first issue` or `help wanted`, or pick up anything unassigned.
+
+### Making a pull request
+1.  Fork the repository and create a branch from `main` (for example `fix/autosave-status` or `feat/note-export`).
+2.  Follow the [Getting Started](#getting-started) steps. You don't need MongoDB or a Groq key to work on most of the app: without `MONGODB_URI` it uses a local JSON file, and the AI falls back to a local sandbox.
+3.  Keep each pull request to one change, and match the existing code style (TypeScript, Tailwind, the components in `components/`).
+4.  Run `npm run lint` and `npm run build` before you push.
+5.  Open the pull request against `main`, describe what changed and why, and add screenshots for anything visual.
+
+### Ground rules
+*   Be kind and constructive in issues and reviews.
+*   Never commit secrets: keep API keys and connection strings in `.env.local`, which git ignores.
+*   Don't commit real personal data in test files or the local database.
