@@ -40,7 +40,7 @@ Open Note is a modern, high-performance, distraction-free collaborative workspac
 *   **Runtime:** React 19, TypeScript
 *   **Styles:** Tailwind CSS (Modern HSL Color Tokens)
 *   **Icons:** Lucide React
-*   **LLM provider:** Groq (Llama-3.3-70b-versatile), with a local sandbox fallback
+*   **LLM provider:** Groq (Llama-3.3-70b-versatile) today, with a local sandbox fallback. OpenAI and Anthropic Claude support is on the [roadmap](#roadmap) and open for contributors.
 *   **Data:** MongoDB through Mongoose, or a local JSON file when `MONGODB_URI` isn't set
 
 ---
@@ -81,24 +81,26 @@ types/        Shared TypeScript types
 
 ---
 
+## Roadmap
+
+Open Note aims to be the open, model-agnostic notes workspace: bring whichever model you like and keep your notes in your own hands. Help is welcome on all of these:
+
+*   **AI provider layer:** move the AI calls behind one small interface, so any model can power the assistants.
+*   **OpenAI and Anthropic Claude providers:** choose the provider and model in `.env.local`, with Groq and the sandbox kept as options.
+*   **Streaming answers:** show AI output as it's written instead of all at once.
+*   **MCP server:** let AI assistants such as Claude read and write your notes through the Model Context Protocol, with your permission.
+*   **Stronger password hashing:** move to a modern setting, and upgrade existing accounts at their next sign in.
+*   **Tests:** a test suite for the API routes and the editor.
+*   **Export:** download notes as Markdown files.
+
+Each item has an issue: see the [`help wanted`](https://github.com/Mplanner12/Open-note/labels/help%20wanted) and [`good first issue`](https://github.com/Mplanner12/Open-note/labels/good%20first%20issue) labels.
+
+---
+
 ## Contributing
 
-Open Note is built in the open, and contributions of every size help: a typo fix, a bug report, a new AI helper or a design improvement.
+Open Note is built in the open, and contributions of every size are welcome: from individuals, and from teams at AI companies who want their models to work well in a real notes app.
 
-### Ways to help
-*   **Report a bug:** open an [issue](https://github.com/Mplanner12/Open-note/issues) with the steps to reproduce it, what you expected and what happened.
-*   **Suggest a feature:** open an issue describing the problem it solves before you start building, so we can agree on the approach.
-*   **Improve the docs:** README fixes and clearer setup steps are always welcome.
-*   **Write code:** look for issues labelled `good first issue` or `help wanted`, or pick up anything unassigned.
-
-### Making a pull request
-1.  Fork the repository and create a branch from `main` (for example `fix/autosave-status` or `feat/note-export`).
-2.  Follow the [Getting Started](#getting-started) steps. You don't need MongoDB or a Groq key to work on most of the app: without `MONGODB_URI` it uses a local JSON file, and the AI falls back to a local sandbox.
-3.  Keep each pull request to one change, and match the existing code style (TypeScript, Tailwind, the components in `components/`).
-4.  Run `npm run lint` and `npm run build` before you push.
-5.  Open the pull request against `main`, describe what changed and why, and add screenshots for anything visual.
-
-### Ground rules
-*   Be kind and constructive in issues and reviews.
-*   Never commit secrets: keep API keys and connection strings in `.env.local`, which git ignores.
-*   Don't commit real personal data in test files or the local database.
+*   Read the [contributing guide](CONTRIBUTING.md) to set up and open your first pull request. You don't need any accounts or API keys to start.
+*   Pick an issue labelled [`good first issue`](https://github.com/Mplanner12/Open-note/labels/good%20first%20issue) or [`help wanted`](https://github.com/Mplanner12/Open-note/labels/help%20wanted), or open one with your idea.
+*   Follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
