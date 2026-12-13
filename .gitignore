@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local JSON database (created on first run; holds real accounts and notes)
+local_db.json
