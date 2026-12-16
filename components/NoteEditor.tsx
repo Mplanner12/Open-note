@@ -33,7 +33,9 @@ import {
   AlignLeft,
   Languages,
   CornerDownLeft,
+  Download,
 } from "lucide-react";
+import { downloadNoteAsMarkdown } from "@/lib/export";
 
 interface NoteEditorProps {
   note: NoteItem;
@@ -360,6 +362,10 @@ export default function NoteEditor({
     setLocalDirty(false);
   };
 
+  const handleExport = () => {
+    downloadNoteAsMarkdown(title, content, tags);
+  };
+
   // Simple Markdown parser for Preview Mode
   const parseMarkdown = (text: string) => {
     if (!text)
@@ -477,6 +483,16 @@ export default function NoteEditor({
         </div>
 
         <div className="flex items-center gap-1.5">
+          <Button
+            onClick={handleExport}
+            variant="outline"
+            className="h-8 w-8 sm:w-auto sm:px-3 rounded-md text-xs flex items-center justify-center gap-1.5"
+            title="Export as Markdown"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Export</span>
+          </Button>
+
           {/* Assistant button */}
           <Button
             onClick={onOpenAISidebar}
